@@ -4770,6 +4770,17 @@ void HTMLParser::ResolveDynamicHTML(HTMLElement* element, JSONElement* variables
 				HTMLElement* child = element->children.at(0);
 				element->children.pop_back();
 				element->conditionals.push_back(child);
+
+				element->width = 0;
+				element->pl = 0;
+				element->pr = 0;
+				element->pt = 0;
+				element->pb = 0;
+				element->ml = 0;
+				element->mr = 0;
+				element->mt = 0;
+				element->mb = 0;
+				element->position = POS_ABSOLUTE;
 			}
 		}
 		else
@@ -4779,6 +4790,20 @@ void HTMLParser::ResolveDynamicHTML(HTMLElement* element, JSONElement* variables
 				HTMLElement* child = element->conditionals.at(0);
 				element->conditionals.pop_back();
 				element->children.push_back(child);
+
+				element->width = 100;
+				element->position = POS_STATIC;
+
+				KeyPointerPair* classKPP = KeyPointerPair::GetKeyValuePointer(element->attributes, "class");
+
+				if (classKPP != NULL)
+				{
+					HTMLParser::ParseClassStyling(element, (char*)classKPP->pointer);
+				}
+
+				KeyPointerPair* style = KeyPointerPair::GetKeyValuePointer(element->attributes, "style");
+				if (style != NULL)
+					HTMLParser::ParseStyling((const char*)style->pointer, element);
 			}
 		}
 	}
